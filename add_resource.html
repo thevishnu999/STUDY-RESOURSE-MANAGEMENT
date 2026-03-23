@@ -1,0 +1,40 @@
+{% extends "base.html" %}
+{% block content %}
+<section class="page-header">
+    <div>
+        <p class="eyebrow">Add Resource</p>
+        <h2>Add study material by subject</h2>
+        <p class="muted">Provide enough detail so classmates know why it matters.</p>
+    </div>
+</section>
+
+<section class="card">
+    <form class="form" method="POST" action="{{ url_for('add_resource') }}">
+        <div class="field">
+            <label for="title">Title</label>
+            <input type="text" id="title" name="title" placeholder="Data Structures Notes" value="{{ form_data.get('title', '') }}" required>
+        </div>
+        <div class="field">
+            <label for="subject">Subject</label>
+            <select id="subject" name="subject" required>
+                <option value="" disabled {% if not form_data.get('subject') %}selected{% endif %}>Select a subject</option>
+                {% for subject in subjects %}
+                    <option value="{{ subject }}" {% if form_data.get('subject') == subject %}selected{% endif %}>{{ subject }}</option>
+                {% endfor %}
+            </select>
+        </div>
+        <div class="field">
+            <label for="description">Description</label>
+            <textarea id="description" name="description" rows="4" placeholder="Why is this resource helpful?">{{ form_data.get('description', '') }}</textarea>
+        </div>
+        <div class="field">
+            <label for="link">Resource Link</label>
+            <input type="url" id="link" name="link" placeholder="https://example.com" value="{{ form_data.get('link', '') }}" required>
+        </div>
+        <div class="actions">
+            <button type="submit" class="button primary">Save Resource</button>
+            <a class="button ghost" href="{{ url_for('list_resources') }}">View all</a>
+        </div>
+    </form>
+</section>
+{% endblock %}
